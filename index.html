@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Chess</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="status"></div>
+    <div id="wrap"><div id="grid"></div></div>
+    <div id="bar">
+        <button id="newbtn" onclick="newGame()">New game</button>
+        <button onclick="localGame()">Local game</button>
+        <button onclick="hostGame()">Host online game</button>
+        <input id="code" maxlength="6" placeholder="Code" autocomplete="off">
+        <button onclick="joinGame()">Join game</button>
+    </div>
+    <div id="net">
+    </div>
+
+    <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+    <script src="script.js"></script>
+    <script src="online.js"></script>
+</body>
+</html>

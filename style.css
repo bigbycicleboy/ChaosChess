@@ -1,0 +1,257 @@
+:root {
+    --pad: 0%;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    background: #fff;
+    color: #222;
+    font-family: system-ui,sans-serif;
+}
+
+#wrap {
+    width: min(92vw,600px);
+    aspect-ratio: 1;
+    position: relative;
+    background: url(board.png) center/100% 100% no-repeat #b58863;
+}
+
+#grid {
+    position: absolute;
+    inset: var(--pad);
+    touch-action: none;
+}
+
+.sq {
+    user-select: none;
+    position: absolute;
+    width: 12.5%;
+    height: 12.5%;
+    cursor: pointer;
+}
+
+    .sq img {
+        width: 100%;
+        height: 100%;
+        display: block;
+        pointer-events: none;
+        user-select: none;
+    }
+
+    .sq span.fb {
+        font-size: 5vmin;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 100%;
+        pointer-events: none;
+    }
+
+.last {
+    background: rgba(255,235,59,.35);
+}
+
+.sel {
+    background: rgba(80,160,255,.5);
+}
+
+.chk {
+    background: radial-gradient(circle, rgba(255,0,0,.7), rgba(255,0,0,0) 70%);
+}
+
+.dot::after {
+    content: "";
+    position: absolute;
+    left: 35%;
+    top: 35%;
+    width: 30%;
+    height: 30%;
+    border-radius: 50%;
+    background: rgba(0,0,0,.28);
+    pointer-events: none;
+}
+
+.dot.cap::after {
+    left: 5%;
+    top: 5%;
+    width: 90%;
+    height: 90%;
+    background: none;
+    border: 4px solid rgba(0,0,0,.28);
+}
+
+#bar {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+}
+
+button, select {
+    background: #3d3a37;
+    color: #eee;
+    border: 1px solid #555;
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+    button:hover {
+        background: #4a4744;
+    }
+
+#status {
+    font-size: 18px;
+    min-height: 1.4em;
+}
+
+.frozen {
+    background: rgba(120,200,255,.35);
+}
+
+.tb {
+    box-shadow: inset 0 0 0 100px rgba(255,60,0,.18);
+}
+
+.wallblock {
+    background: repeating-linear-gradient(45deg,#555,#555 6px,#777 6px,#777 12px);
+    border: 2px solid #222;
+}
+
+.mark {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4.5vmin;
+    pointer-events: none;
+}
+
+.badge {
+    position: absolute;
+    right: 0;
+    top: 0;
+    font-size: 3vmin;
+    pointer-events: none;
+}
+
+#rules {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: min(92vw,600px);
+    font-size: 13px;
+}
+
+    #rules span {
+        color: #eee;
+        background: #3d3a37;
+        border-radius: 12px;
+        padding: 4px 10px;
+    }
+
+#pick {
+    display: none;
+    position: absolute;
+    left: calc(100% + 16px);
+    top: 0;
+    width: 220px;
+    flex-direction: column;
+    gap: 10px;
+}
+
+    #pick h2 {
+        margin: 0;
+        font-size: 18px;
+    }
+
+    #pick .cards {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+.card {
+    color: #eee;
+    padding: 12px;
+    background: #3d3a37;
+    border: 2px solid #666;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+@media (max-width:1100px) {
+    #pick {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        top: auto;
+        width: auto;
+        padding: 10px;
+        background: rgba(38,36,33,.96);
+        color: #eee;
+        z-index: 20;
+        align-items: center;
+    }
+
+        #pick .cards {
+            flex-direction: row;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+    .card {
+        width: 170px;
+        padding: 8px;
+    }
+}
+
+.card:hover {
+    border-color: #8f8;
+    background: #4a4744;
+}
+
+.card p {
+    font-size: 14px;
+    margin: 8px 0;
+}
+
+.card small {
+    opacity: .7;
+}
+
+input {
+    width: 90px;
+    border: 1px solid #555;
+    border-radius: 6px;
+    padding: 8px;
+    font-size: 14px;
+    text-transform: uppercase;
+}
+
+button:disabled {
+    opacity: .5;
+    cursor: default;
+}
+
+#net {
+    min-height: 1.4em;
+    font-size: 16px;
+    text-align: center;
+    user-select: text;
+}
